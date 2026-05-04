@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comfort Ozohu Onekata | Product Manager</title>
+<meta name="description" content="Product Manager specialising in PropTech, EdTech, and SaaS platforms. Shipped three products to production. Focused on trust, clarity, and user-centered delivery."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #0B0C0F;
+    --bg2:      #111318;
+    --bg3:      #181A20;
+    --border:   rgba(255,255,255,0.07);
+    --gold:     #C8924A;
+    --gold-lt:  #E0B077;
+    --white:    #F2EDE6;
+    --grey:     #9A9490;
+    --grey-lt:  #D4CFC8;
+    --navy:     #1C2B4B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ─────────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.022;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── NAV ────────────────────────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 60px;
+    background: rgba(11,12,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--grey);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ───────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 60px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 30%, rgba(200,146,74,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(28,43,75,0.35) 0%, transparent 70%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    opacity: 0.5;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+
+  .hero-statement {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--grey-lt);
+    max-width: 640px;
+    line-height: 1.5;
+    margin-bottom: 48px;
+    border-left: 2px solid var(--gold);
+    padding-left: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--grey-lt);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey);
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--grey);
+    animation: scrollPulse 2s 2s infinite;
+  }
+
+  /* ── SECTION CHROME ─────────────────────────────────────────── */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 64px;
+  }
+  .section-title em { font-style: italic; color: var(--gold-lt); }
+
+  /* ── WORK / CASE STUDIES ────────────────────────────────────── */
+  #work { background: var(--bg); }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .case-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 380px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  .case-card:hover { border-color: rgba(200,146,74,0.3); }
+  .case-card:hover .case-arrow { transform: translate(4px,-4px); }
+  .case-card:hover .case-visual { opacity: 1; }
+
+  .case-card.reverse { direction: rtl; }
+  .case-card.reverse > * { direction: ltr; }
+
+  .case-body {
+    padding: 56px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .case-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(200,146,74,0.35);
+    padding: 4px 10px;
+  }
+
+  .case-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .case-sub {
+    font-size: 14px;
+    color: var(--grey);
+    margin-bottom: 32px;
+    line-height: 1.7;
+    max-width: 380px;
+  }
+
+  .case-stats {
+    display: flex;
+    gap: 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .cs-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .cs-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .case-arrow {
+    font-size: 20px;
+    color: var(--gold);
+    transition: transform 0.3s;
+    display: inline-block;
+  }
+
+  .case-visual {
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* SVG illustrations per card */
+  .vis-bricklage, .vis-klenvox, .vis-yannis {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+  }
+
+  /* ── EXPANDED CASE STUDY MODALS ─────────────────────────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11,12,15,0.96);
+    z-index: 200;
+    overflow-y: auto;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s forwards;
+  }
+  .modal-overlay.open { display: block; }
+
+  .modal-inner {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 40px 120px;
+    animation: fadeUp 0.4s 0.1s both;
+  }
+
+  .modal-close {
+    position: fixed;
+    top: 32px;
+    right: 48px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--grey);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 300;
+  }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  .modal-tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; padding-top: 40px; }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .modal-company {
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+  .modal-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+  .modal-section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .modal-p {
+    font-size: 16px;
+    color: var(--grey-lt);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .modal-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .modal-list li {
+    display: flex;
+    gap: 14px;
+    font-size: 16px;
+    color: var(--grey-lt);
+    line-height: 1.7;
+  }
+  .modal-list li::before {
+    content: '▸';
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .modal-stat-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 32px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .m-stat span {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    color: var(--gold);
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .m-stat p { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey); }
+  .modal-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-style: italic;
+    color: var(--grey-lt);
+    line-height: 1.55;
+    padding-left: 24px;
+    border-left: 2px solid var(--gold);
+    margin: 40px 0;
+  }
+
+  /* ── HOW I THINK ────────────────────────────────────────────── */
+  #thinking { background: var(--bg2); }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .principle-card {
+    background: var(--bg3);
+    padding: 48px 40px;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .principle-card:hover { border-color: rgba(200,146,74,0.35); background: rgba(200,146,74,0.03); }
+
+  .p-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(200,146,74,0.15);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .p-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .p-body { font-size: 14px; color: var(--grey); line-height: 1.75; }
+
+  /* ── ABOUT ──────────────────────────────────────────────────── */
+  #about { background: var(--bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-left {}
+  .about-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 300;
+    color: var(--grey-lt);
+    line-height: 1.65;
+    margin-bottom: 32px;
+  }
+  .about-body { font-size: 15px; color: var(--grey); line-height: 1.85; margin-bottom: 24px; }
+
+  .about-right {}
+  .credential-block { margin-bottom: 40px; }
+  .cred-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .cred-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cred-name {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .cred-detail { font-size: 13px; color: var(--grey); }
+
+  .domain-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .domain-pill {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--grey-lt);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .domain-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── CONTACT ────────────────────────────────────────────────── */
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+    padding: 120px 60px;
+  }
+  .contact-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .contact-title em { font-style: italic; color: var(--gold-lt); }
+  .contact-sub {
+    font-size: 16px;
+    color: var(--grey);
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ── FOOTER ─────────────────────────────────────────────────── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--grey);
+  }
+  .footer-copy { font-size: 12px; color: var(--grey); opacity: 0.6; }
+
+  /* ── ANIMATIONS ─────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%,100% { width: 40px; opacity: 1; }
+    50%      { width: 20px; opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ─────────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 28px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 28px 80px; }
+    section { padding: 80px 28px; }
+    .hero-stats { gap: 28px; }
+    .case-card { grid-template-columns: 1fr; }
+    .case-card.reverse { direction: ltr; }
+    .case-visual { display: none; }
+    .principles-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+    .modal-inner { padding: 0 24px 80px; }
+    .modal-close { top: 20px; right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="#"><span>C</span>omfort Onekata</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#thinking">Thinking</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Product Manager · PropTech · EdTech · SaaS</div>
+    <h1 class="hero-name">Comfort<br/><em>Ozohu Onekata</em></h1>
+    <p class="hero-statement">
+      "I build products that help people trust the process before they trust the outcome."
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Products Shipped<br/>to Production</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Users Scaled<br/>from Zero</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20</div>
+        <div class="stat-label">Cross-functional<br/>Team Size</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">PRDs & FRDs<br/>Authored</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ── WORK ──────────────────────────────────────────────────────── -->
+<section id="work">
+  <div class="section-label">Selected Case Studies</div>
+  <h2 class="section-title">Products I've <em>Shipped</em></h2>
+
+  <div class="case-grid">
+
+    <!-- BRICKLAGE -->
+    <div class="case-card reveal" onclick="openModal('bricklage')">
+      <div class="case-body">
+        <div>
+          <div class="case-meta">
+            <span class="case-tag">PropTech</span>
+            <span class="case-tag">Marketplace</span>
+            <span class="case-tag">Trust Systems</span>
+          </div>
+          <h3 class="case-title">Bricklage —<br/>Marketplace &amp;<br/>Property Verification</h3>
+          <p class="case-sub">Zero-to-production proptech marketplace. Led the end-to-end product build from idea to a live platform serving buyers, sellers, and realtors.</p>
+          <div class="case-stats">
+            <div><span class="cs-num">300+</span><span class="cs-label">Live Users</span></div>
+            <div><span class="cs-num">0 → Live</span><span class="cs-label">From Concept</span></div>
+            <div><span class="cs-num">4 wks</span><span class="cs-label">Core Feature Delivery</span></div>
+          </div>
+        </div>
+        <div><span class="case-arrow">↗</span></div>
+      </div>
+      <div class="case-visual">
+        <svg width="320" height="280" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Map grid background -->
+          <rect width="320" height="280" fill="#111318"/>
+          <line x1="0" y1="70" x2="320" y2="70" stroke="#1C2030" stroke-width="1"/>
+          <line x1="0" y1="140" x2="320" y2="140" stroke="#1C2030" stroke-width="1"/>
+          <line x1="0" y1="210" x2="320" y2="210" stroke="#1C2030" stroke-width="1"/>
+          <line x1="80" y1="0" x2="80" y2="280" stroke="#1C2030" stroke-width="1"/>
+          <line x1="160" y1="0" x2="160" y2="280" stroke="#1C2030" stroke-width="1"/>
+          <line x1="240" y1="0" x2="240" y2="280" stroke="#1C2030" stroke-width="1"/>
+          <!-- Map pins -->
+          <circle cx="130" cy="115" r="18" fill="rgba(200,146,74,0.12)" stroke="rgba(200,146,74,0.5)" stroke-width="1"/>
+          <circle cx="130" cy="115" r="6" fill="#C8924A"/>
+          <circle cx="200" cy="90" r="14" fill="rgba(200,146,74,0.08)" stroke="rgba(200,146,74,0.3)" stroke-width="1"/>
+          <circle cx="200" cy="90" r="5" fill="#C8924A" opacity="0.7"/>
+          <circle cx="80" cy="160" r="12" fill="rgba(200,146,74,0.08)" stroke="rgba(200,146,74,0.25)" stroke-width="1"/>
+          <circle cx="80" cy="160" r="4" fill="#C8924A" opacity="0.6"/>
+          <circle cx="230" cy="170" r="10" fill="rgba(200,146,74,0.06)" stroke="rgba(200,146,74,0.2)" stroke-width="1"/>
+          <circle cx="230" cy="170" r="4" fill="#C8924A" opacity="0.5"/>
+          <!-- Verification badge -->
+          <rect x="150" y="145" width="80" height="48" rx="4" fill="#181A20" stroke="rgba(200,146,74,0.4)" stroke-width="1"/>
+          <circle cx="167" cy="162" r="6" fill="rgba(200,146,74,0.2)" stroke="#C8924A" stroke-width="1"/>
+          <path d="M164 162 L166 164 L171 159" stroke="#C8924A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="178" y="157" width="44" height="4" rx="2" fill="#2A2D36"/>
+          <rect x="178" y="165" width="32" height="3" rx="1.5" fill="#1E2028"/>
+          <rect x="155" y="178" width="70" height="3" rx="1.5" fill="rgba(200,146,74,0.2)"/>
+          <!-- Label -->
+          <text x="160" y="250" fill="#9A9490" font-family="monospace" font-size="10" text-anchor="middle" letter-spacing="2">BRICKLAGE · 2025</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- KLENVOX -->
+    <div class="case-card reverse reveal reveal-delay-1" onclick="openModal('klenvox')">
+      <div class="case-body">
+        <div>
+          <div class="case-meta">
+            <span class="case-tag">EdTech</span>
+            <span class="case-tag">SaaS</span>
+            <span class="case-tag">LMS</span>
+          </div>
+          <h3 class="case-title">Klenvox —<br/>School Operating<br/>System</h3>
+          <p class="case-sub">Full PM scope on a white-label EdTech SaaS platform — from planning through production launch. LMS, cohorts, payments, and certification built and shipped in 2 months.</p>
+          <div class="case-stats">
+            <div><span class="cs-num">2 mo</span><span class="cs-label">Planning to Production</span></div>
+            <div><span class="cs-num">Full</span><span class="cs-label">PM Scope</span></div>
+            <div><span class="cs-num">Live</span><span class="cs-label">Production</span></div>
+          </div>
+        </div>
+        <div><span class="case-arrow">↗</span></div>
+      </div>
+      <div class="case-visual">
+        <svg width="320" height="280" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="280" fill="#111318"/>
+          <!-- Dashboard chrome -->
+          <rect x="30" y="40" width="260" height="200" rx="6" fill="#181A20" stroke="#1E2028" stroke-width="1"/>
+          <rect x="30" y="40" width="260" height="28" rx="6" fill="#1C1E26"/>
+          <rect x="30" y="54" width="260" height="14" fill="#1C1E26"/>
+          <circle cx="48" cy="54" r="5" fill="#2A2D36"/>
+          <circle cx="62" cy="54" r="5" fill="#2A2D36"/>
+          <circle cx="76" cy="54" r="5" fill="#2A2D36"/>
+          <!-- Sidebar -->
+          <rect x="30" y="68" width="64" height="172" fill="#161820"/>
+          <rect x="38" y="82" width="48" height="8" rx="4" fill="#2A2D36"/>
+          <rect x="38" y="98" width="40" height="6" rx="3" fill="rgba(200,146,74,0.4)"/>
+          <rect x="38" y="112" width="44" height="6" rx="3" fill="#222430"/>
+          <rect x="38" y="126" width="36" height="6" rx="3" fill="#222430"/>
+          <rect x="38" y="140" width="42" height="6" rx="3" fill="#222430"/>
+          <!-- Content area -->
+          <rect x="106" y="76" width="176" height="40" rx="4" fill="#1C1E26" stroke="#252830" stroke-width="1"/>
+          <rect x="114" y="86" width="60" height="6" rx="3" fill="#2A2D36"/>
+          <rect x="114" y="96" width="90" height="4" rx="2" fill="#1E2028"/>
+          <!-- Progress bars -->
+          <rect x="106" y="126" width="176" height="10" rx="5" fill="#1C1E26"/>
+          <rect x="106" y="126" width="132" height="10" rx="5" fill="rgba(200,146,74,0.3)"/>
+          <rect x="106" y="144" width="176" height="10" rx="5" fill="#1C1E26"/>
+          <rect x="106" y="144" width="88" height="10" rx="5" fill="rgba(200,146,74,0.2)"/>
+          <!-- Certificate badge -->
+          <rect x="106" y="166" width="80" height="64" rx="4" fill="#181A20" stroke="rgba(200,146,74,0.35)" stroke-width="1"/>
+          <path d="M146 178 L150 189 L162 189 L152 196 L155 208 L146 201 L136 208 L139 196 L130 189 L142 189 Z" fill="rgba(200,146,74,0.25)" stroke="#C8924A" stroke-width="0.8"/>
+          <rect x="112" y="214" width="68" height="4" rx="2" fill="#C8924A" opacity="0.4"/>
+          <text x="146" y="238" fill="#9A9490" font-family="monospace" font-size="8" text-anchor="middle" letter-spacing="1">CERTIFIED</text>
+          <text x="220" y="250" fill="#9A9490" font-family="monospace" font-size="10" text-anchor="middle" letter-spacing="2">KLENVOX · 2025</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- YANNIS EOSE -->
+    <div class="case-card reveal reveal-delay-2" onclick="openModal('yannis')">
+      <div class="case-body">
+        <div>
+          <div class="case-meta">
+            <span class="case-tag">CRM</span>
+            <span class="case-tag">Enterprise</span>
+            <span class="case-tag">Ops Platform</span>
+          </div>
+          <h3 class="case-title">Yannis EOSE —<br/>Enterprise Operations<br/>&amp; Sales Engine</h3>
+          <p class="case-sub">PM contribution to an enterprise CRM and operations platform — structuring delivery, aligning teams, and maintaining product clarity throughout the build cycle.</p>
+          <div class="case-stats">
+            <div><span class="cs-num">CRM</span><span class="cs-label">Platform Type</span></div>
+            <div><span class="cs-num">Enterprise</span><span class="cs-label">Scale</span></div>
+            <div><span class="cs-num">Live</span><span class="cs-label">Production</span></div>
+          </div>
+        </div>
+        <div><span class="case-arrow">↗</span></div>
+      </div>
+      <div class="case-visual">
+        <svg width="320" height="280" viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="320" height="280" fill="#111318"/>
+          <!-- Pipeline visual -->
+          <rect x="30" y="80" width="56" height="120" rx="4" fill="#181A20" stroke="rgba(200,146,74,0.3)" stroke-width="1"/>
+          <rect x="36" y="88" width="44" height="8" rx="2" fill="#C8924A" opacity="0.7"/>
+          <rect x="36" y="100" width="44" height="6" rx="2" fill="#1E2028"/>
+          <rect x="36" y="110" width="44" height="6" rx="2" fill="#1E2028"/>
+          <rect x="36" y="120" width="36" height="6" rx="2" fill="#1E2028"/>
+          <text x="58" y="158" fill="#9A9490" font-family="monospace" font-size="8" text-anchor="middle">LEADS</text>
+
+          <rect x="100" y="80" width="56" height="120" rx="4" fill="#181A20" stroke="rgba(200,146,74,0.2)" stroke-width="1"/>
+          <rect x="106" y="88" width="44" height="8" rx="2" fill="#C8924A" opacity="0.5"/>
+          <rect x="106" y="100" width="44" height="6" rx="2" fill="#1E2028"/>
+          <rect x="106" y="110" width="32" height="6" rx="2" fill="#1E2028"/>
+          <text x="128" y="158" fill="#9A9490" font-family="monospace" font-size="8" text-anchor="middle">QUALIFY</text>
+
+          <rect x="170" y="80" width="56" height="120" rx="4" fill="#181A20" stroke="rgba(200,146,74,0.15)" stroke-width="1"/>
+          <rect x="176" y="88" width="44" height="8" rx="2" fill="#C8924A" opacity="0.35"/>
+          <rect x="176" y="100" width="44" height="6" rx="2" fill="#1E2028"/>
+          <text x="198" y="158" fill="#9A9490" font-family="monospace" font-size="8" text-anchor="middle">PROPOSAL</text>
+
+          <rect x="240" y="80" width="52" height="120" rx="4" fill="#181A20" stroke="rgba(200,146,74,0.1)" stroke-width="1"/>
+          <rect x="246" y="88" width="40" height="8" rx="2" fill="#C8924A" opacity="0.2"/>
+          <text x="266" y="158" fill="#9A9490" font-family="monospace" font-size="8" text-anchor="middle">CLOSE</text>
+
+          <!-- Connecting arrows -->
+          <path d="M88 120 L98 120" stroke="rgba(200,146,74,0.3)" stroke-width="1" marker-end="url(#arr)"/>
+          <path d="M158 120 L168 120" stroke="rgba(200,146,74,0.2)" stroke-width="1"/>
+          <path d="M228 120 L238 120" stroke="rgba(200,146,74,0.15)" stroke-width="1"/>
+
+          <text x="160" y="250" fill="#9A9490" font-family="monospace" font-size="10" text-anchor="middle" letter-spacing="2">YANNIS EOSE · 2025</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── HOW I THINK ───────────────────────────────────────────────── -->
+<section id="thinking">
+  <div class="section-label">Product Philosophy</div>
+  <h2 class="section-title">How I <em>Think</em></h2>
+
+  <div class="principles-grid">
+    <div class="principle-card reveal">
+      <div class="p-number">01</div>
+      <div class="p-title">Trust is a product layer.</div>
+      <div class="p-body">In high-stakes flows — verification, payment, marketplace decisions — confidence must be designed into every step. Users don't trust outcomes; they trust processes. Good PM work makes the process feel safe.</div>
+    </div>
+    <div class="principle-card reveal reveal-delay-1">
+      <div class="p-number">02</div>
+      <div class="p-title">Flow beats feature count.</div>
+      <div class="p-body">A product with ten features that guides users naturally outperforms one with thirty features and a confusing journey. The next right action should always be obvious. Clarity is a feature.</div>
+    </div>
+    <div class="principle-card reveal reveal-delay-2">
+      <div class="p-number">03</div>
+      <div class="p-title">Structure creates speed.</div>
+      <div class="p-body">Clear product framing — a sharp PRD, an aligned roadmap, a understood user problem — makes every downstream decision faster. Ambiguity is where teams lose time. Precision is where they find it.</div>
+    </div>
+    <div class="principle-card reveal reveal-delay-3">
+      <div class="p-number">04</div>
+      <div class="p-title">User research changes the path.</div>
+      <div class="p-body">The right answer is rarely the first guess. Structured research — surveys, flows, feedback — consistently reveals what teams assumed wrong. I've seen it reshape core product decisions every time I've done it properly.</div>
+    </div>
+    <div class="principle-card reveal reveal-delay-1">
+      <div class="p-number">05</div>
+      <div class="p-title">Ship, then improve.</div>
+      <div class="p-body">Done and live beats perfect and pending. A product in users' hands teaches more than a month of internal discussion. I prioritise getting things shipped, then using real usage data to improve from a position of evidence.</div>
+    </div>
+    <div class="principle-card reveal reveal-delay-2">
+      <div class="p-number">06</div>
+      <div class="p-title">Complexity is the enemy.</div>
+      <div class="p-body">The PM's job is to absorb complexity so users don't have to. Behind every simple, clean experience is a PM who chose what not to build. Restraint is a product decision. Simplicity is the hardest thing to ship.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">About <em>Me</em></h2>
+
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="about-text">I'm a Nigerian Product Manager who builds systems that help users move confidently through high-stakes decisions.</p>
+      <p class="about-body">My work spans proptech marketplaces, edtech platforms, and enterprise CRM systems — but the thread that connects all of it is the same: finding the real user problem, structuring the product path clearly, and working with cross-functional teams to ship solutions that feel simple on the surface and solid underneath.</p>
+      <p class="about-body">I came into product through a combination of operations, systems thinking, and hands-on delivery work. That background gives me an unusual perspective — I understand what slows teams down from the inside, and I build product frameworks that remove that friction.</p>
+      <p class="about-body">I am open to senior PM and Associate PM roles — remote-first, global, or high-growth Nigerian companies. What I am looking for is a product worth building and a team serious about building it well.</p>
+    </div>
+    <div class="about-right">
+      <div class="credential-block">
+        <div class="cred-label">Certifications</div>
+        <div class="cred-item">
+          <div class="cred-name">Product Management Certificate</div>
+          <div class="cred-detail">Hackademia Institute · 2024</div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-name">Professional Foundations + PM Certificate</div>
+          <div class="cred-detail">ALX Foundation Academy · 2024</div>
+        </div>
+      </div>
+      <div class="credential-block">
+        <div class="cred-label">Education</div>
+        <div class="cred-item">
+          <div class="cred-name">B.Sc. (Education)</div>
+          <div class="cred-detail">Federal University of Lokoja · 2020 – 2025</div>
+        </div>
+      </div>
+      <div class="credential-block">
+        <div class="cred-label">Domains &amp; Tools</div>
+        <div class="domain-list">
+          <span class="domain-pill">Agile · Scrum</span>
+          <span class="domain-pill">Roadmapping</span>
+          <span class="domain-pill">PRD / FRD Authoring</span>
+          <span class="domain-pill">User Research</span>
+          <span class="domain-pill">Jira · Notion · Trello</span>
+          <span class="domain-pill">Figma</span>
+          <span class="domain-pill">RICE · MoSCoW</span>
+          <span class="domain-pill">Stakeholder Management</span>
+          <span class="domain-pill">Sprint Planning</span>
+          <span class="domain-pill">PropTech</span>
+          <span class="domain-pill">EdTech SaaS</span>
+          <span class="domain-pill">CRM Platforms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">Let's Work Together</div>
+  <h2 class="contact-title">Ready to <em>build</em><br/>something real?</h2>
+  <p class="contact-sub">Open to PM and APM roles — remote, international, and high-growth Nigerian opportunities. Also happy to chat about case study reviews and product collaboration.</p>
+  <div class="contact-links">
+    <a href="mailto:comforto.onekata@gmail.com" class="btn-primary">comforto.onekata@gmail.com</a>
+    <a href="https://www.linkedin.com/in/comfort-onekata-9b2206391/" target="_blank" class="btn-ghost">LinkedIn →</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-name">Comfort Ozohu Onekata · Product Manager</div>
+  <div class="footer-copy">© 2026 · Lagos, Nigeria · Open to Remote</div>
+</footer>
+
+<!-- ─────────────────────────────────────────────────────────────── -->
+<!-- MODALS                                                          -->
+<!-- ─────────────────────────────────────────────────────────────── -->
+
+<!-- BRICKLAGE MODAL -->
+<div class="modal-overlay" id="modal-bricklage">
+  <button class="modal-close" onclick="closeModal('bricklage')">✕ Close</button>
+  <div class="modal-inner">
+    <div class="modal-tag-row">
+      <span class="case-tag">PropTech</span>
+      <span class="case-tag">Marketplace</span>
+      <span class="case-tag">Trust Systems</span>
+      <span class="case-tag">Lead PM</span>
+    </div>
+    <h2 class="modal-title">Bricklage — Marketplace &amp; Property Verification</h2>
+    <div class="modal-company">Bricklage Global Ltd · 2025 – Present</div>
+
+    <div class="modal-stat-row">
+      <div class="m-stat"><span>0 → 300+</span><p>Users from Concept</p></div>
+      <div class="m-stat"><span>4 Weeks</span><p>Core Feature Delivery</p></div>
+      <div class="m-stat"><span>20</span><p>Cross-functional Team</p></div>
+      <div class="m-stat"><span>8</span><p>PRDs & FRDs Authored</p></div>
+    </div>
+
+    <div class="modal-section-label">The Problem</div>
+    <p class="modal-p">Property seekers in Nigeria face a deeply fragmented discovery experience. Listings are scattered, verification is inconsistent, and the gap between finding a property and trusting it enough to transact is wide and filled with uncertainty. High-value decisions were being made without the product confidence to support them.</p>
+    <p class="modal-p">When I joined Bricklage, there was no product — just an idea and a team. My role was to build the product system from the ground up.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">My Approach</div>
+    <p class="modal-p">I structured the product around two connected systems: marketplace discovery (help users find the right property quickly) and property verification (give them the confidence to act on what they find). Trust had to be a product layer built into the flow — not a badge added at the end.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">What I Shipped</div>
+    <ul class="modal-list">
+      <li>Map-based property discovery with advanced geolocation-aware search filters — built and shipped within a 4-week development cycle</li>
+      <li>Verification trust badge system — tiered verification levels with document upload, case tracking, and report delivery to signal credibility at the listing level</li>
+      <li>Multi-role user experience serving buyers, sellers, and realtors — each with distinct onboarding and workflow paths</li>
+      <li>Property transfer and payment flow — redesigned following user research that exposed friction and hesitation points in the handoff journey</li>
+      <li>5 PRDs and 3 FRDs covering all major product features; consolidated into a unified Master PRD governing the full product lifecycle</li>
+    </ul>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">How I Worked</div>
+    <p class="modal-p">I coordinated a cross-functional team of 20 across engineering and design, operating on bi-weekly agile sprint cycles. I ran user surveys and structured research that directly shaped the transfer and payment flow — the highest-friction, highest-stakes part of the product journey. I maintained the product backlog, owned sprint planning, and managed releases from design handoff to production deployment.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">Outcomes</div>
+    <ul class="modal-list">
+      <li>Platform scaled from zero infrastructure to 300+ registered users</li>
+      <li>All 3 core features delivered within a single 4-week development cycle</li>
+      <li>Platform load performance improved measurably post-optimisation</li>
+      <li>Marketplace now in active listing growth phase with verified property inventory expanding</li>
+    </ul>
+
+    <div class="modal-quote">"Trust is a product feature. In complex workflows, clarity reduces drop-off, confusion, and hesitation. Good PM work makes the next step obvious."</div>
+  </div>
+</div>
+
+<!-- KLENVOX MODAL -->
+<div class="modal-overlay" id="modal-klenvox">
+  <button class="modal-close" onclick="closeModal('klenvox')">✕ Close</button>
+  <div class="modal-inner">
+    <div class="modal-tag-row">
+      <span class="case-tag">EdTech</span>
+      <span class="case-tag">SaaS</span>
+      <span class="case-tag">LMS</span>
+      <span class="case-tag">White-Label</span>
+    </div>
+    <h2 class="modal-title">Klenvox — School Operating System</h2>
+    <div class="modal-company">Rogue Dev Technology · Client Product · 2025</div>
+
+    <div class="modal-stat-row">
+      <div class="m-stat"><span>2 mo</span><p>Planning to Production</p></div>
+      <div class="m-stat"><span>Full</span><p>PM Scope Delivered</p></div>
+      <div class="m-stat"><span>Live</span><p>Production Status</p></div>
+    </div>
+
+    <div class="modal-section-label">The Problem</div>
+    <p class="modal-p">Educational institutions managing online cohorts lacked a unified platform that could handle enrollment, course delivery, payment, and certification in one system. Existing tools were fragmented, requiring institutions to cobble together multiple products — creating administrative overhead and a poor learner experience.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">My Scope</div>
+    <p class="modal-p">I carried full PM responsibility for Klenvox — a white-label school operating system built as a client product at Rogue Dev Technology. This was not a support role. I owned the product from planning through production.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">What I Delivered</div>
+    <ul class="modal-list">
+      <li>Feature planning across the full product surface: LMS, cohort management, live session scheduling, auto-certification, and multi-tenant white-label architecture</li>
+      <li>User story writing for each module — translating business requirements into structured, development-ready specifications</li>
+      <li>Paystack payment integration scoping — defining the enrollment payment flow and reconciliation requirements</li>
+      <li>Usability improvement discussions with design and engineering to align on the learner experience and reduce friction in onboarding</li>
+      <li>Delivery structure and team alignment throughout the build cycle — ensuring all workstreams moved in sync toward a unified launch</li>
+    </ul>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">Outcome</div>
+    <p class="modal-p">Klenvox went from planning to production in 2 months. The platform launched live with full feature coverage — LMS, enrollment, cohort management, live sessions, auto-certificates, Paystack payment processing, and white-label deployment capability.</p>
+
+    <div class="modal-quote">"Early-stage products need structure before speed. Clear product framing makes execution easier for everyone on the team."</div>
+  </div>
+</div>
+
+<!-- YANNIS MODAL -->
+<div class="modal-overlay" id="modal-yannis">
+  <button class="modal-close" onclick="closeModal('yannis')">✕ Close</button>
+  <div class="modal-inner">
+    <div class="modal-tag-row">
+      <span class="case-tag">CRM</span>
+      <span class="case-tag">Enterprise</span>
+      <span class="case-tag">Operations Platform</span>
+      <span class="case-tag">SaaS</span>
+    </div>
+    <h2 class="modal-title">Yannis EOSE — Enterprise Operations &amp; Sales Engine</h2>
+    <div class="modal-company">Rogue Dev Technology · Client Product · 2025</div>
+
+    <div class="modal-stat-row">
+      <div class="m-stat"><span>CRM</span><p>Platform Category</p></div>
+      <div class="m-stat"><span>Enterprise</span><p>Target Scale</p></div>
+      <div class="m-stat"><span>Live</span><p>Production Status</p></div>
+    </div>
+
+    <div class="modal-section-label">The Problem</div>
+    <p class="modal-p">Enterprise teams managing complex sales pipelines and internal operations often struggle with visibility, alignment, and handoff clarity. Without a unified operations and sales platform, data lives in silos, decisions are delayed, and teams lose time chasing status updates instead of closing deals or executing work.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">My Contribution</div>
+    <p class="modal-p">I provided PM-level product support across the Yannis EOSE build — an enterprise CRM and operations platform developed at Rogue Dev for a business client. My focus was on delivery structure, workflow design logic, and maintaining clear product communication between the development team and client stakeholders.</p>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">What I Did</div>
+    <ul class="modal-list">
+      <li>Contributed to feature planning and workflow design — helping define how sales pipeline stages, operations views, and user roles would be structured within the platform</li>
+      <li>Maintained product documentation and delivery tracking to keep the build cycle aligned and stakeholder expectations managed</li>
+      <li>Supported internal communication between development team and client — translating product decisions into clear, non-technical language for stakeholder review</li>
+      <li>Contributed to product structure decisions that shaped the CRM's core information architecture and user navigation patterns</li>
+    </ul>
+
+    <div class="modal-divider"></div>
+    <div class="modal-section-label">Outcome</div>
+    <p class="modal-p">Yannis EOSE launched to production — a functioning enterprise operations and sales platform serving business clients. The product is live at yannis.roguedevtech.com.</p>
+
+    <div class="modal-quote">"Structure creates speed. Clear product framing makes design, development, and delivery easier for the whole team."</div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────────── -->
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Modals
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
